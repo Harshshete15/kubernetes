@@ -1,0 +1,10 @@
+apiVersion: v2
+kind: Pod
+metadata:
+  name: my-pod2
+spec:
+  container:
+    -name: httpd-container
+     image: httpd
+     ports:
+       -containerPort: 80
