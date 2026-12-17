@@ -1,10 +1,12 @@
-apiversion:v1
-kind:pod
-metadata:
-  -name:my-pod
+apiVersion: v1
+kind: Pod
+metadata: 
+  name: np-pod
+  label:
+    app: app1
 spec:
-  container:
-    -name:nginx-container
-    -image:nginx
-    -ports:
-      -containerPort:80
+  containers:
+    - name: httpd-container
+      image: httpd
+      ports:
+        - containerport: 80
