@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: rolling-deployment
+spec:
+  replicas: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxsurge: 2
+      maxUnavailable: 1
+  selector:
+    matchLabel:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      container: 
+        - name: rolling-container
+          image: nginx
+          ports: 
+            - containerPort: 80
