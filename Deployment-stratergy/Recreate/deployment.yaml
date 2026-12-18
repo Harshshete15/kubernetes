@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: deployment
+metadata: 
+  name: recreation-deployment
+spec:
+  replicas: 5
+  stratergy:
+    type: Recreate
+  selector:
+    matchLabel:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      container:
+        - name: nginx-cont
+          image: nginx
+          ports:
+            - containerPort: 80
